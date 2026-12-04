@@ -1,0 +1,11 @@
+name: pr-preview
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "pr-preview ran on ${{ github.event_name }}"
